@@ -1,13 +1,13 @@
 # The Dockerfile for the Go application
 # Build the Docker image for the Go application
-FROM golang:1.26-alpine3.23 AS builder
+FROM golang:latest AS builder
 
 
 # Set the working directory
 WORKDIR /app
 
 # Install packages
-RUN apk add --no-cache bash bash-completion
+RUN apk upgrade --no-cache && apk add --no-cache bash bash-completion
 
 # Copy the source Go file
 COPY main.go .
@@ -16,10 +16,13 @@ COPY main.go .
 RUN go build -o server main.go
 
 
-FROM alpine:3.23
+FROM alpine:latest
 
 # Set the working directory
 WORKDIR /app
+
+# Apply available security updates to the runtime packages
+RUN apk upgrade --no-cache
 
 # Copy the built Go application from the builder stage
 COPY --from=builder /app/server .
