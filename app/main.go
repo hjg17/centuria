@@ -5,7 +5,6 @@ import (
 	"net/http"
 	"os"
 )
-// Demo API key now removed
 
 func main() {
 	// Health check endpoint
@@ -14,14 +13,14 @@ func main() {
 		w.Write([]byte("OK"))
 	})
 
-	// API endpoint that requires an API key for access
+	// API endpoint
 	http.HandleFunc("/api/v1/data", func(w http.ResponseWriter, r *http.Request) {
 		expected := os.Getenv("API_SECRET")
 
 		// Check for the API key in the Authorization header
 		token := r.Header.Get("Authorization")
 
-		// Validate the token against the expected value
+		// Validate the token
 		if expected == "" || token != expected {
 			http.Error(w, "Unauthorized", http.StatusUnauthorized)
 			return
